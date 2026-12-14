@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Surface & Canvas Tokens: Warm Alabaster Paper (Light) / Matte Carbon Studio (Dark) */
+  --bg-canvas: light-dark(#f6f5f0, #111214);
+  --bg-elevated: light-dark(#ffffff, #18191d);
+  --bg-elevated-strong: light-dark(#ffffff, #1d1f24);
+  --bg-subtle: light-dark(#eeece4, #212329);
+  --bg-subtle-hover: light-dark(#e4e0d5, #2a2d35);
+
+  /* Typography Tokens */
+  --text-primary: light-dark(#161614, #f2f0ea);
+  --text-secondary: light-dark(#56534b, #a5a29a);
+  --text-muted: light-dark(#827e74, #76736c);
+
+  /* Restrained Editorial Accents */
+  --accent-primary: light-dark(#c84b24, #eb6b40);
+  --accent-primary-ink: #ffffff;
+  --accent-secondary: light-dark(#2454a6, #6c9bf2);
+  --accent-emerald: light-dark(#1b7a53, #34c388);
+  --accent-amber: light-dark(#b45309, #e59c24);
+  --accent-rose: light-dark(#be123c, #f45d7b);
+
+  /* Semantic Aliases */
+  --accent-cyan: var(--accent-primary);
+  --accent-violet: var(--accent-secondary);
+
+  /* Structural Borders & Tactile Shadows */
+  --border-glass: light-dark(rgba(22, 22, 20, 0.1), rgba(255, 255, 255, 0.09));
+  --border-strong: light-dark(rgba(22, 22, 20, 0.18), rgba(255, 255, 255, 0.16));
+  --border-glow: light-dark(rgba(200, 75, 36, 0.38), rgba(235, 107, 64, 0.42));
+
+  --shadow-card: light-dark(
+    0 1px 2px rgba(22, 22, 20, 0.04), 0 8px 24px -12px rgba(22, 22, 20, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 28px -12px rgba(0, 0, 0, 0.55)
+  );
+  --shadow-elevated: light-dark(
+    0 4px 12px rgba(22, 22, 20, 0.06), 0 20px 44px -16px rgba(22, 22, 20, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -15px rgba(0, 0, 0, 0.7)
+  );
+  --focus-ring: var(--accent-primary);
+
+  /* Scrollbar */
+  --scrollbar-track: light-dark(#ebe8df, #16171b);
+  --scrollbar-thumb: light-dark(#bdb8ab, #363942);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-primary);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+h3, h4, h5 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus accessibility */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Tactile Studio Surfaces */
+.surface-card,
+.glass-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-strong,
+.glass-panel-strong {
+  background: var(--bg-elevated-strong);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-elevated);
+}
+
+.surface-header {
+  background: light-dark(rgba(246, 245, 240, 0.88), rgba(17, 18, 20, 0.88));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.neon-border-card {
+  position: relative;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-card);
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+
+.neon-border-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-elevated);
+}
+
+.editorial-accent,
+.gradient-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--accent-primary);
+}
+
+.btn-primary-glow {
+  background-color: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border: 1px solid light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.14));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 140ms ease-out, filter 140ms ease-out, box-shadow 140ms ease-out;
+}
+
+.btn-primary-glow:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow: 0 4px 12px -2px color-mix(in oklab, var(--accent-primary) 35%, transparent);
+}
+
+.btn-primary-glow:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Subtle architectural drafting grid */
+.paper-grid-bg {
+  background-image: radial-gradient(
+    light-dark(rgba(22, 22, 20, 0.08), rgba(255, 255, 255, 0.06)) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+}
+
+/* Gentle motion */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.animate-float-slow {
+  animation: float-gentle 7s ease-in-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print / PDF Export clean styles */
+@media print {
+  :root {
+    color-scheme: light !important;
+    --bg-canvas: #ffffff !important;
+    --bg-elevated: #ffffff !important;
+    --text-primary: #141413 !important;
+    --text-secondary: #4a4842 !important;
+    --border-glass: #d6d3cb !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #141413 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass-panel, .glass-panel-strong, .neon-border-card {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
